@@ -3,9 +3,16 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+import os
 
 # Define driver options
 options = Options()
+
+# Get the project directory and set it for download directory
+download_path = os.getcwd()
+prefs = {'download.default_directory':download_path}
+options.add_experimental_option('prefs', prefs)
+
 driver = webdriver.Chrome(options=options)
 
 # Load the webpage
@@ -45,6 +52,12 @@ email_field.send_keys('kianik114@gmail.com')
 current_address_field.send_keys('germany')
 permanent_address_field.send_keys('new york')
 driver.execute_script("arguments[0].click();", submit_button)
+
+# Locate the download section and download button
+upload_download = WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.ID, 'item-7')))
+upload_download.click()
+download_button = driver.find_element(By.ID, 'downloadButton')
+driver.execute_script("arguments[0].click();", download_button)
 
 input("Press enter to continue...")
 driver.quit()
